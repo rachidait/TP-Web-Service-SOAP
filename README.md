@@ -23,7 +23,7 @@ Java 21, JAX-WS, Maven, SoapUI 5.10.1
 
 | Opération SoapUI | Description | Test réel |
 |-------------------|-------------|-----------|
-| `ConvertEuroToDh(amount)` | Euro -> DH | 20 Euro = 220 DH |
+| `ConvertEuroToDh(amount)` | Euro -> DH | 20 Euro = 226 DH |
 | `getAccount(code)` | Consulter un compte | code=1 -> solde, dateCreation |
 | `accountList()` | Liste des comptes | 3 comptes |
 
@@ -50,7 +50,7 @@ Endpoint.publish(url, new EBankService());
 
 <img width="931" height="360" alt="image" src="https://github.com/user-attachments/assets/114dd5b8-1c74-4a30-aad1-92ff7f7764ff" />
 
-*Test : ConvertEuroToDh avec amount = 20 -> 220.0*
+*Test : ConvertEuroToDh avec amount = 20 -> 226.0*
 
 ## 📚 Main Features
 SOAP Web Service communication.
