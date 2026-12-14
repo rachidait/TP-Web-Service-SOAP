@@ -8,43 +8,58 @@ Web Service SOAP avec JAX-WS : Conversion Euro -> DH, Consultation d'un compte, 
 
 | Dossier | Description |
 |---------|-------------|
-| `enset-bdcc-ws/` | Serveur JAX-WS - `BanqueService`, `Compte`, `ServeurJaxWS` |
-| `client-ws/` | Client SOAP Java - `ClientSOAP` |
+| `enset-bdcc-ws/` | Serveur JAX-WS - `EBankService`, `BankAccount`, `jaxWSServer` |
+| `client-ws/` | Client SOAP Java |
 | `SOAP/` | Captures SoapUI - tests des opérations |
 | `WSDL/` | Fichier WSDL généré |
+| `screenshots/` | Captures serveur |
 | `README.md` | Ce fichier |
 
 ## 🛠️ Technologies
 
-Java 25, JAX-WS, Maven, SoapUI
+Java 21, JAX-WS, Maven, SoapUI 5.10.1
 
-## 📋 Service - `BanqueService`
+## 📋 Service - `EBankService`
 
-| Opération | Description | Exemple |
-|-----------|-------------|---------|
-| `ConversionEuroToDH(montant)` | Euro -> DH | 100 Euro = 1085 DH |
-| `GetCompte(code)` | Consulter un compte | code=1 -> solde, dateCreation |
-| `ListComptes()` | Liste des comptes | 3 comptes |
+| Opération SoapUI | Description | Test réel |
+|-------------------|-------------|-----------|
+| `ConvertEuroToDh(amount)` | Euro -> DH | 20 Euro = 220 DH |
+| `getAccount(code)` | Consulter un compte | code=1 -> solde, dateCreation |
+| `accountList()` | Liste des comptes | 3 comptes |
 
-Entité `Compte` : `code`, `solde`, `dateCreation`
+Entité `BankAccount` : `code`, `solde`, `dateCreation`
+Taux : **1 Euro = 11 DH**
 
 ## ▶️ Étapes réalisées
 
-1. **Créer le Web Service** - `BanqueService` avec les 3 opérations dans `enset-bdcc-ws/`
-2. **Déployer** - `ServeurJaxWS` sur `http://localhost:8080/BanqueWS`
-3. **Consulter le WSDL** - `http://localhost:8080/BanqueWS?wsdl` - fichier dans `WSDL/`
-4. **Tester avec SoapUI** - Importer le WSDL, tester les 3 opérations - captures dans `SOAP/`
-5. **Client SOAP Java** - `wsimport` + lancer `ClientSOAP` dans `client-ws/`
+1. **Créer le Web Service** - `EBankService` avec les 3 opérations dans `enset-bdcc-ws/src/main/java/ws/`
+2. **Déployer** - `jaxWSServer` :
+```java
+String url="http://localhost:8142/";
 
+
+## 📸 Screenshots
+
+### Serveur déployé
+
+<img width="955" height="446" alt="image" src="https://github.com/user-attachments/assets/00730e66-513f-41bf-b906-2d80fd14291e" />
+
+
+### Test SoapUI
+
+<img width="931" height="360" alt="image" src="https://github.com/user-attachments/assets/114dd5b8-1c74-4a30-aad1-92ff7f7764ff" />
+
+*Test : ConvertEuroToDh avec amount = 20 -> 220.0*
 
 ## 📚 Main Features
-
 SOAP Web Service communication.
 Banking account operations.
 Account information retrieval.
 Currency conversion from Euro to Moroccan Dirham (DH).
 Java client integration with JAX-WS.
 
-
 ## 👨‍💻 Author
 Rachid AIT BRAHIM
+
+
+Endpoint.publish(url, new EBankService());
