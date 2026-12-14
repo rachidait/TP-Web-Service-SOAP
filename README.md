@@ -37,7 +37,7 @@ Entité `Compte` : `code`, `solde`, `dateCreation`
 5. **Client SOAP Java** - `wsimport` + lancer `ClientSOAP` dans `client-ws/`
 
 
-##📚 Main Features
+## 📚 Main Features
 
 SOAP Web Service communication.
 Banking account operations.
