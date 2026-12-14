@@ -36,8 +36,9 @@ Taux : **1 Euro = 11 DH**
 2. **Déployer** - `jaxWSServer` :
 ```java
 String url="http://localhost:8142/";
+Endpoint.publish(url, new EBankService());
 
-'''
+
 ## 📸 Screenshots
 
 ### Serveur déployé
@@ -62,4 +63,4 @@ Java client integration with JAX-WS.
 Rachid AIT BRAHIM
 
 
-Endpoint.publish(url, new EBankService());
+
