@@ -16,7 +16,7 @@ Web Service SOAP avec JAX-WS : Conversion Euro -> DH, Consultation d'un compte, 
 
 ## 🛠️ Technologies
 
-Java 17, JAX-WS, Maven, SoapUI
+Java 25, JAX-WS, Maven, SoapUI
 
 ## 📋 Service - `BanqueService`
 
@@ -36,19 +36,14 @@ Entité `Compte` : `code`, `solde`, `dateCreation`
 4. **Tester avec SoapUI** - Importer le WSDL, tester les 3 opérations - captures dans `SOAP/`
 5. **Client SOAP Java** - `wsimport` + lancer `ClientSOAP` dans `client-ws/`
 
-## 📸 Screenshots
 
-![WSDL](WSDL/wsdl.png)
-![SoapUI](SOAP/soapui-test.png)
-![Client](client-ws/client-result.png)
+📚 Main Features
+SOAP Web Service communication.
+Banking account operations.
+Account information retrieval.
+Currency conversion from Euro to Moroccan Dirham (DH).
+Java client integration with JAX-WS.
 
-## ▶️ Lancer le projet
 
-```bash
-# Serveur
-cd enset-bdcc-ws
-mvn compile exec:java -Dexec.mainClass="ws.ServeurJaxWS"
-
-# Client
-cd client-ws
-wsimport -s src/main/java http://localhost:8080/BanqueWS?wsdl
+👨‍💻 Author
+Ayoub Jaidi
