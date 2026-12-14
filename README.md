@@ -37,7 +37,8 @@ Entité `Compte` : `code`, `solde`, `dateCreation`
 5. **Client SOAP Java** - `wsimport` + lancer `ClientSOAP` dans `client-ws/`
 
 
-📚 Main Features
+##📚 Main Features
+
 SOAP Web Service communication.
 Banking account operations.
 Account information retrieval.
@@ -45,5 +46,5 @@ Currency conversion from Euro to Moroccan Dirham (DH).
 Java client integration with JAX-WS.
 
 
-👨‍💻 Author
-Ayoub Jaidi
+## 👨‍💻 Author
+Rachid AIT BRAHIM
